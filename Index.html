@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LagZeroDigital | Performance, Estratégia &amp; Crescimento</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+  <link rel="apple-touch-icon" href="favicon.jpg" />
+  <meta name="description" content="LagZeroDigital — A agência mais completa do mercado. Mais clientes, mais vendas e crescimento previsível com Meta Ads, Google Ads, TikTok Ads e Inteligência de Dados." />
+  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <style>
+    :root {
+      --bg: #050505;
+      --surface: #0e0e11;
+      --surface-hover: #15151b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text: #ffffff;
+      --muted: #8e8e98;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    section[id] {
+      scroll-margin-top: 110px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      width: 100%;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 5, 0.55) 0%,
+        rgba(5, 5, 5, 0.78) 100%
+      ),
+      url('fondo.jpg') center top / cover no-repeat fixed;
+      background-color: var(--bg);
+    }
+
+    em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15em;
+      color: #e2e8f0;
+    }
+
+    /* Animación al hacer Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 7%;
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-hover);
+      color: var(--text) !important;
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      color: #050505 !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 7rem 7% 5.5rem;
+      max-width: 100%;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero > * {
+      max-width: 1150px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 70%);
+      filter: blur(50px);
+      z-index: -1;
+      pointer-events: none;
+      animation: floatGlow 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 25px) scale(1.15); }
+    }
+
+    .hero-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #93c5fd;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5.8vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .hero p {
+      color: #b4b4be;
+      font-size: 1.12rem;
+      max-width: 660px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1.1s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1.3s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-white {
+      display: inline-block;
+      background: #ffffff;
+      color: #050505;
+      padding: 0.95rem 1.85rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.95rem 1rem;
+      transition: transform 0.25s;
+    }
+
+    .btn-ghost:hover {
+      transform: translateX(5px);
+    }
+
+    /* Cinta en movimiento (Marquee) */
+    .trust-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.2rem 0;
+      text-align: center;
+      overflow: hidden;
+      background: #08080a;
+    }
+
+    .trust-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      padding: 0 5%;
+      text-transform: uppercase;
+    }
+
+    .trust-logos {
+      display: flex;
+      width: max-content;
+      gap: 3.5rem;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .trust-bar:hover .trust-logos {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding-left: 1.1rem;
+      border-left: 2px solid rgba(59, 130, 246, 0.45);
+      white-space: nowrap;
+    }
+
+    .trust-item strong {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+      color: #f4f4f5;
+    }
+
+    .trust-item span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Metrics / Indicadores */
+    .metrics-wrapper {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 4.5rem 7% 1.5rem;
+    }
+
+    .metrics-group-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .metrics-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 2rem;
+    }
+
+    .metrics-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0 2rem;
+    }
+
+    .metric-box {
+      border-left: 1px solid var(--border);
+      padding-left: 1.5rem;
+      transition: border-color 0.3s;
+    }
+
+    .metric-box:hover {
+      border-left-color: var(--accent);
+    }
+
+    .metric-box h3 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-box .metric-title {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .metric-box p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Sections */
+    .section-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 5.5rem 7%;
+    }
+
+    .section-top {
+      margin-bottom: 3.5rem;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .section-top h2 {
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    /* Cases de Sucesso */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 1.8rem;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.4rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s,
+                  background 0.35s,
+                  box-shadow 0.35s;
+    }
+
+    .case-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.75rem;
+    }
+
+    .tag {
+      color: #ffffff;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.3rem 0.7rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .platform {
+      color: #93c5fd;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .case-card h3 {
+      font-size: 1.42rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.3;
+    }
+
+    .case-block {
+      margin-bottom: 1.1rem;
+    }
+
+    .case-block-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .case-block p {
+      color: #b4b4be;
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
+    .case-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.6rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .case-footer strong {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .case-footer span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .case-note {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    /* Diferenciais */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .why-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .why-card h3 {
+      font-size: 1.1rem;
+      line-height: 1.4;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .why-cta {
+      text-align: center;
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.4rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s, background 0.35s;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .bento-wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .bento-wide .bento-list {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      border-left: 1px solid var(--border);
+      padding-left: 2rem;
+    }
+
+    .bento-badge {
+      font-size: 0.74rem;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    .bento-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.25;
+    }
+
+    .bento-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .bento-list {
+      list-style: none;
+      margin-top: 1.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      color: #d1d5db;
+      font-size: 0.89rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .bento-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .bento-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Reviews */
+    .google-rating {
+      margin-top: 0.8rem;
+      color: #fbbf24;
+      font-size: 0.95rem;
+    }
+
+    .google-rating strong {
+      color: var(--text);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.2rem;
+      border-radius: 12px;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+
+    .review-card p {
+      font-size: 1rem;
+      color: #e5e7eb;
+      margin-bottom: 1.8rem;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .author strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .author span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 1.5rem 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover {
+      color: #93c5fd;
+    }
+
+    .faq-question span {
+      transition: transform 0.3s ease;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question span {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-bottom: 1.5rem;
+    }
+
+    /* Contact */
+    .contact-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form {
+      min-width: 0;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-direct {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-direct span {
+      color: var(--muted);
+    }
+
+    .contact-direct a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-direct a:hover {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1rem;
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.25s;
+    }
+
+    input::placeholder {
+      color: #71717a;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .full-btn {
+      width: 100%;
+      margin-top: 0.35rem;
+      text-align: center;
+    }
+
+    .feedback {
+      color: var(--success);
+      font-size: 0.9rem;
+      margin-top: 0.35rem;
+    }
+
+    .lgpd-note {
+      font-size: 0.76rem;
+      color: #8e8e98;
+      line-height: 1.45;
+    }
+
+    .lgpd-note a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 7% 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: rgba(5, 5, 5, 0.85);
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-tagline {
+      color: #93c5fd;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: flex-end;
+    }
+
+    .footer-links, .footer-socials {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-links a, .footer-socials a {
+      color: #b4b4be;
+      text-decoration: none;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .footer-links a:hover, .footer-socials a:hover {
+      color: #ffffff;
+    }
+
+    .footer-disclaimer {
+      margin-top: 1.4rem;
+      font-size: 0.76rem;
+      color
+            line-height: 1.55;
+    }
+
+    /* Modais */
+    .legal-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .legal-modal-content {
+      background: #0e0e11;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      max-width: 650px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      color: #d1d5db;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    .legal-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .legal-modal-content h3 {
+      color: #fff;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      padding-right: 1.5rem;
+    }
+
+    .legal-modal-content p {
+      margin-bottom: 0.85rem;
+    }
+
+    /* Floating Widget */
+    .floating-chat {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      padding: 0.8rem 1.25rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      z-index: 99;
+      transition: transform 0.25s ease;
+    }
+
+    .floating-chat:hover {
+      transform: translateY(-3px);
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Botão Flutuante de WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+      z-index: 9999;
+      text-decoration: none;
+      animation: waBounce 2.8s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.12);
+      animation-play-state: paused;
+    }
+
+    .whatsapp-float svg {
+      position: relative;
+      z-index: 2;
+      animation: waRing 3s ease-in-out infinite;
+    }
+
+    .wa-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #25d366;
+      z-index: 1;
+      animation: waRipple 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes waBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes waRipple {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    @keyframes waRing {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      75% { transform: rotate(-15deg); }
+      80% { transform: rotate(15deg); }
+      85% { transform: rotate(-10deg); }
+      90% { transform: rotate(10deg); }
+    }
+
+    /* Ajustes Mobile */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 0.85rem 5%;
+      }
+
+      .logo {
+        font-size: 1.15rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        display: inline-block;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 0.82rem;
+      }
+
+      .btn-outline {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 4.5rem 5% 3.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+
+      .hero-actions .btn-white,
+      .hero-actions .btn-ghost {
+        width: 100%;
+        text-align: center;
+      }
+
+      .metrics-wrapper {
+        padding: 3rem 5% 1rem;
+      }
+
+      .metric-box h3 {
+        font-size: 2.2rem;
+      }
+
+      .section-container {
+        padding: 3.5rem 5%;
+      }
+
+      .section-top {
+        margin-bottom: 2.2rem;
+      }
+
+      .cases-grid,
+      .reviews-grid,
+      .bento-grid,
+      .contact-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bento-wide {
+        grid-column: auto;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .bento-wide .bento-list {
+        margin-top: 1.5rem;
+        padding-top: 1.2rem;
+        padding-left: 0;
+        border-top: 1px solid var(--border);
+        border-left: none;
+      }
+
+      .case-card,
+      .bento-card,
+      .review-card,
+      .why-card {
+        padding: 1.5rem;
+      }
+
+      .case-footer strong {
+        font-size: 1.3rem;
+      }
+
+      .faq-question {
+        font-size: 0.98rem;
+      }
+
+      .contact-wrapper {
+        padding: 1.5rem;
+        gap: 2rem;
+      }
+
+      input, select {
+        font-size: 16px;
+      }
+
+      .footer {
+        padding: 2.5rem 5% 5.5rem;
+      }
+
+      .footer-meta {
+        align-items: flex-start;
+      }
+
+      .legal-modal-content {
+        padding: 1.5rem;
+      }
+
+      .floating-chat {
+        display: none;
+      }
+
+      .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Botão Flutuante de WhatsApp Animado (substitua o href pelo seu link oficial https://wa.me/55SEUNUMERO) -->
+  <a href="https://wa.me/5511927501740"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="WhatsApp LagZeroDigital">
+    <span class="wa-pulse"></span>
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="#ffffff">
+      <path d="M16 2.667c-7.364 0-13.333 5.969-13.333 13.333 0 2.352.615 4.647 1.781 6.667L2.667 29.333l6.833-1.747a13.268 13.268 0 0 0 6.5 1.747c7.364 0 13.333-5.969 13.333-13.333S23.364 2.667 16 2.667zm7.781 18.885c-.328.922-1.911 1.765-2.641 1.875-.672.104-1.521.146-2.453-.151-.568-.182-1.297-.422-2.229-.823-3.917-1.693-6.474-5.635-6.672-5.896-.193-.26-1.594-2.12-1.594-4.042s1.005-2.865 1.365-3.255c.359-.391.781-.489 1.042-.489.26 0 .521.005.75.016.24.01.563-.094.88.667.328.781 1.109 2.708 1.208 2.906.099.198.161.427.031.688-.13.26-.198.422-.391.651-.198.229-.411.51-.589.688-.198.198-.401.411-.172.802.229.391 1.016 1.677 2.182 2.719 1.5 1.339 2.766 1.755 3.156 1.948.391.198.62.167.849-.099.229-.26.979-1.141 1.24-1.531.26-.391.521-.328.88-.198.359.13 2.281 1.078 2.672 1.271.391.198.651.292.75.458.094.167.094.953-.234 1.875z"/>
+    </svg>
+  </a>
+
+  <!-- Barra Superior -->
+  <header class="navbar">
+    <a href="#" class="logo">LagZero<span>Digital</span></a>
+    <nav class="nav-links">
+      <a href="#cases">Resultados</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#depoimentos">Clientes</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contato" class="btn-outline">Solicitar Diagnóstico</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-tag">A Agência Mais Completa do Mercado</div>
+    <h1>Mais clientes. Mais vendas.<br><em>Crescimento previsível.</em></h1>
+    <p>Planejamos, gerenciamos e otimizamos campanhas no Meta Ads, Google Ads e outras plataformas para atrair clientes qualificados, aumentar suas vendas e aproveitar melhor cada real investido.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-white">Fale com um especialista</a>
+      <a href="#cases" class="btn-ghost">Conheça nossos resultados →</a>
+    </div>
+  </section>
+
+  <!-- Faixa de Plataformas & Performance -->
+  <section class="trust-bar">
+    <p class="trust-label">ECOSSISTEMA DE MÍDIA, DADOS &amp; PERFORMANCE</p>
+    <div class="trust-logos">
+      <div class="trust-item">
+        <strong>META ADS</strong>
+        <span>Aquisição de clientes</span>
+      </div>
+      <div class="trust-item">
+        <strong>GOOGLE ADS</strong>
+        <span>Intenção de compra</span>
+      </div>
+      <div class="trust-item">
+        <strong>TIKTOK ADS</strong>
+        <span>Alcance e descoberta</span>
+      </div>
+      <div class="trust-item">
+        <strong>DATA &amp; ANALYTICS</strong>
+        <span>Decisões baseadas em dados</span>
+      </div>
+      <div class="trust-item">
+        <strong>PERFORMANCE</strong>
+        <span>Otimização contínua</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Indicadores Superiores (Posicionamento + Performance) -->
+  <section class="metrics-wrapper">
+    <span class="metrics-group-label">Nosso Posicionamento</span>
+    <div class="metrics-band">
+      <div class="metric-box">
+        <h3><span class="counter" data-target="360">0</span>°</h3>
+        <span class="metric-title">Estratégia</span>
+        <p>Visão completa do negócio</p>
+      </div>
+      <div class="metric-box">
+        <h3><span class="counter" data-target="3">0</span>+</h3>
+        <span class="metric-title">Plataformas</span>
+        <p>Ecossistema de anúncios</p>
+      </div>
+      <div class="metric-box">
+        <h3><span class="counter" data-target="100">0</span>%</h3>
+        <span class="metric-title">Foco</span>
+        <p>Performance e dados</p>
+      </div>
+    </div>
+
+    <hr class="metrics-divider" />
+
+    <span class="metrics-group-label">Indicadores de Performance</span>
+    <div class="metrics-band">
+      <div class="metric-box">
+        <h3><span class="counter" data-target="4.8">0</span>x</h3>
+        <span class="metric-title">ROAS Médio</span>
+        <p>Retorno médio sobre investimento (ROAS)</p>
+      </div>
+      <div class="metric-box">
+        <h3>+<span class="counter" data-target="150">0</span></h3>
+        <span class="metric-title">Operações</span>
+        <p>Contas de anúncios otimizadas</p>
+      </div>
+      <div class="metric-box">
+        <h3>R$ <span class="counter" data-target="12">0</span>M+</h3>
+        <span class="metric-title">Receita Gerada</span>
+        <p>Em receita atribuída aos anúncios</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases de Sucesso -->
+  <section id="cases" class="section-container">
+    <div class="section-top">
+      <span class="eyebrow">Casos &amp; Resultados</span>
+      <h2>Crescimento real guiado por <em>testes e dados</em></h2>
+    </div>
+    <div class="cases-grid">
+      <!-- Caso 1: E-commerce -->
+      <article class="case-card">
+        <div>
+          <div class="case-header">
+            <span class="tag">E-commerce • Moda &amp; Casa</span>
+            <span class="platform">META ADS + GOOGLE SHOPPING + TIKTOK SHOP</span>
+          </div>
+          <h3>Mais vendas. Melhor aproveitamento do investimento.</h3>
+          <div class="case-block">
+            <span class="case-block-label">Desafio</span>
+            <p>Aumentar o faturamento e melhorar a eficiência das campanhas.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-block-label">Estratégia</span>
+            <p>Reestruturação de campanhas, segmentação de públicos e otimização de criativos.</p>
+          </div>
+        </div>
+        <div>
+          <div class="case-footer">
+            <div><strong>+340%</strong><span>Faturamento online</span></div>
+            <div><strong>6,4x</strong><span>ROAS</span></div>
+          </div>
+          <p class="case-note">Exemplo de estrutura. Publicar números somente quando comprovados.</p>
+        </div>
+      </article>
+
+      <!-- Caso 2: Negócio Local -->
+      <article class="case-card">
+        <div>
+          <div class="case-header">
+            <span class="tag">Negócio Local • Clínicas &amp; Saúde</span>
+            <span class="platform">GOOGLE ADS + META ADS</span>
+          </div>
+          <h3>Mais oportunidades para negócios da sua região.</h3>
+          <div class="case-block">
+            <span class="case-block-label">Desafio</span>
+            <p>Atrair clientes qualificados e aumentar os agendamentos.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-block-label">Estratégia</span>
+            <p>Campanhas geolocalizadas, anúncios estratégicos e direcionamento para WhatsApp.</p>
+          </div>
+        </div>
+        <div>
+          <div class="case-footer">
+            <div><strong>+XX</strong><span>Leads gerados</span></div>
+            <div><strong>R$ XX</strong><span>Custo por lead</span></div>
+          </div>
+          <p class="case-note">Exemplo de estrutura. Substituir pelos dados reais.</p>
+        </div>
+      </article>
+
+      <!--
+      Casos adicionais preservados do respaldo (descomente e substitua pelos números reais quando comprovados):
+
+      <article class="case-card">
+        <div>
+          <div class="case-header">
+            <span class="tag">Loja Física • Varejo &amp; Franquias</span>
+            <span class="platform">META ADS + WAZE / MAPS</span>
+          </div>
+          <h3>Mais fluxo de clientes qualificados nas unidades físicas.</h3>
+          <div class="case-block">
+            <span class="case-block-label">Desafio</span>
+            <p>Aumentar a visitação presencial e o volume de vendas no balcão.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-block-label">Estratégia</span>
+            <p>Campanhas regionais de oferta relâmpago e catálogo local integradas ao atendimento presencial.</p>
+          </div>
+        </div>
+        <div>
+          <div class="case-footer">
+            <div><strong>5,2x</strong><span>Retorno em Balcão</span></div>
+            <div><strong>3 Unidades</strong><span>Escaladas</span></div>
+          </div>
+        </div>
+      </article>
+      -->
+    </div>
+  </section>
+
+  <!-- Nova Seção: Por que empresas escolhem a LagZero Digital? -->
+  <section id="diferenciais" class="section-container">
+    <div class="section-top">
+      <span class="eyebrow">Diferenciais</span>
+      <h2>Por que empresas escolhem a <em>LagZero Digital?</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-number">01</span>
+        <h3>Estratégia personalizada para cada negócio.</h3>
+      </div>
+      <div class="why-card">
+        <span class="why-number">02</span>
+        <h3>Gestão profissional de campanhas.</h3>
+      </div>
+      <div class="why-card">
+        <span class="why-number">03</span>
+        <h3>Decisões orientadas por dados.</h3>
+      </div>
+      <div class="why-card">
+        <span class="why-number">04</span>
+        <h3>Otimização contínua de investimentos.</h3>
+      </div>
+    </div>
+    <div class="why-cta">
+      <a href="#contato" class="btn-white">Quero acelerar meus resultados →</a>
+    </div>
+  </section>
+
+<!-- Bento Grid de Serviços (5 Serviços) -->
+  <section id="servicos" class="section-container">
+    <div class="section-top">
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Soluções completas para <em>atrair e converter</em></h2>
+    </div>
+    <div class="bento-grid">
+      <!-- Serviço 1 -->
+      <div class="bento-card">
+        <div>
+          <span class="bento-badge">Mídia de Performance</span>
+          <h3>Gestão de Tráfego &amp; Performance</h3>
+          <p>Planejamento, gestão e otimização de campanhas no Meta Ads, Google Ads e TikTok Ads, com foco na aquisição de clientes, geração de oportunidades e crescimento sustentável.</p>
+        </div>
+        <ul class="bento-list">
+          <li>Estratégias personalizadas de aquisição com métricas reais</li>
+          <li>Testes de públicos, criativos e campanhas</li>
+          <li>Otimização contínua de investimentos</li>
+          <li>Acompanhamento de métricas e resultados</li>
+        </ul>
+      </div>
+
+      <!-- Serviço 2 -->
+      <div class="bento-card">
+        <div>
+          <span class="bento-badge">Taxa de Conversão</span>
+          <h3>Criação de Páginas de Alta Conversão</h3>
+          <p>Desenvolvimento de páginas de venda e landing pages estratégicas, rápidas e persuasivas, projetadas do zero para capturar atenção, gerar interesse e transformar visitantes em oportunidades comerciais.</p>
+        </div>
+        <ul class="bento-list">
+          <li>Criação de landing pages de alta conversão</li>
+          <li>Páginas de venda orientadas a performance</li>
+          <li>Estruturas de conversão com foco em clareza e velocidade</li>
+          <li>Integração com formulários, WhatsApp e rastreamento</li>
+          <li>Integração com gateways de pagamento e checkout</li>
+        </ul>
+      </div>
+
+      <!-- Serviço 3 -->
+      <div class="bento-card">
+        <div>
+          <span class="bento-badge">Verificação &amp; Retenção</span>
+          <h3>Análise &amp; Verificação de Criativos</h3>
+          <p>Verificação e análise estratégica dos seus criativos para medir retenção, atenção e o real impacto de cada anúncio no seu público-alvo, identificando exatamente o que ajustar para melhorar os resultados.</p>
+        </div>
+        <ul class="bento-list">
+          <li>Análise de retenção e engajamento do público-alvo</li>
+          <li>Verificação do impacto dos criativos nas campanhas</li>
+          <li>Diagnóstico de performance e pontos de melhoria</li>
+          <li>Direcionamento estratégico para novos testes criativos</li>
+        </ul>
+      </div>
+
+      <!-- Serviço 4 -->
+      <div class="bento-card">
+        <div>
+          <span class="bento-badge">Inteligência de Dados &amp; API</span>
+          <h3>Tracking, Dados &amp; Inteligência</h3>
+          <p>Implementação e configuração de ferramentas de rastreamento para acompanhar o comportamento dos usuários, medir conversões e melhorar a tomada de decisões.</p>
+        </div>
+        <ul class="bento-list">
+          <li>Meta Pixel e API de Conversões</li>
+          <li>Google Tag Manager</li>
+          <li>Google Analytics 4</li>
+          <li>Rastreamento de conversões</li>
+        </ul>
+      </div>
+
+      <!-- Serviço 5 -->
+      <div class="bento-card bento-wide">
+        <div>
+          <span class="bento-badge">Crescimento &amp; Diagnóstico</span>
+          <h3>Consultoria &amp; Estratégia Comercial</h3>
+          <p>Apoio estratégico para empresas que já anunciam ou vendem, mas precisam destravar gargalos, estruturar a aquisição de clientes e construir um plano sólido de escala.</p>
+        </div>
+        <ul class="bento-list">
+          <li>Diagnóstico de campanhas</li>
+          <li>Análise de aquisição de clientes</li>
+          <li>Identificação de oportunidades</li>
+          <li>Planejamento de crescimento</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prova Social / Depoimentos -->
+  <section id="depoimentos" class="section-container">
+    <div class="section-top">
+      <span class="eyebrow">Feedback</span>
+      <h2>O que dizem os parceiros <em>da LagZero Digital</em></h2>
+      <div class="google-rating">★★★★★ <strong>5.0</strong> de satisfação média</div>
+    </div>
+    <div class="reviews-grid">
+      <!-- Depoimento 1 -->
+      <div class="review-card">
+        <p>"Nossa loja virtual estava estagnada e com o custo por venda muito alto. A LagZero Digital reorganizou nossas campanhas no Meta e Google Shopping e dobramos o faturamento do e-commerce já no segundo mês."</p>
+        <div class="author">
+          <div class="avatar">RM</div>
+          <div>
+            <strong>Ricardo Mendes</strong>
+            <span>Fundador • Loja Virtual UrbanStyle</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 2 -->
+      <div class="review-card">
+        <p>"Antes recebíamos muitos contatos curiosos na clínica. Com as campanhas locais diretas para o WhatsApp da recepção, passamos a ter a agenda lotada toda semana com pacientes da nossa região."</p>
+        <div class="author">
+          <div class="avatar">CS</div>
+          <div>
+            <strong>Dra. Camila Souza</strong>
+            <span>Diretora • Clínica Estética Lumina</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 3 -->
+      <div class="review-card">
+        <p>"Achava que anúncio online só servia para quem vendia pela internet, mas os anúncios geolocalizados aumentaram muito o fluxo de clientes entrando nas nossas duas lojas físicas."</p>
+        <div class="author">
+          <div class="avatar">FA</div>
+          <div>
+            <strong>Felipe Andrade</strong>
+            <span>Sócio • Casa &amp; Conforto Móveis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimento 4 -->
+      <div class="review-card">
+        <p>"Os anúncios nos horários de pico transformaram nosso movimento de terça a quinta-feira. Hoje temos previsibilidade de pedidos no delivery e salão cheio sem depender só de aplicativos."</p>
+        <div class="author">
+          <div class="avatar">MT</div>
+          <div>
+            <strong>Mariana Torres</strong>
+            <span>Proprietária • Brasa &amp; Sabor Burger</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perguntas Frequentes -->
+  <section id="faq" class="section-container faq-section">
+    <div class="section-top">
+      <span class="eyebrow">Esclarecimentos</span>
+      <h2>Dúvidas <em>comuns</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">Qual verba de mídia preciso para começar? <span>+</span></button>
+        <div class="faq-answer">Não trabalhamos com um valor mínimo fixo. Avaliamos o seu cenário na consulta inicial para definir um orçamento direto nas plataformas proporcional às suas metas, garantindo volume de dados e agilidade nos testes.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Vocês criam os anúncios e ajustam a página? <span>+</span></button>
+        <div class="faq-answer">Sim. Entregamos diretrizes criativas, análise de retenção dos anúncios, edição voltada para performance e diagnóstico completo da sua página de destino.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Qual o prazo médio para maturação das campanhas? <span>+</span></button>
+        <div class="faq-answer">As primeiras otimizações acontecem nas duas primeiras semanas. A etapa de escala consistente se consolida entre 30 e 90 dias.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato / Diagnóstico Gratuito -->
+  <section id="contato" class="section-container">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2>Solicite um <em>diagnóstico gratuito</em></h2>
+        <p>Preencha os dados e conte um pouco sobre sua empresa. Analisamos sua operação atual e retornamos com um plano claro para gerar mais vendas.</p>
+        <div class="contact-direct">
+          <div><span>WhatsApp:</span> <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp (atualizar número)</a></div>
+          <div><span>E-mail:</span> <a href="mailto:contato@lagzerodigital.com.br">contato@lagzerodigital.com.br</a></div>
+          <div><span>Site oficial:</span> <a href="https://lagzerodigital.com.br" target="_blank" rel="noopener noreferrer">lagzerodigital.com.br</a></div>
+        </div>
+      </div>
+
+      <form id="leadForm" class="contact-form">
+        <input type="text" id="nome" placeholder="Nome completo*" required />
+        <input type="email" id="email" placeholder="E-mail profissional*" required />
+        <input type="tel" id="telefone" placeholder="WhatsApp com DDD*" required />
+        <input type="text" id="segmento" placeholder="Qual é o seu segmento? (Ex: E-commerce, Clínica, Loja Física)*" required />
+        <select id="objetivo" required>
+          <option value="" disabled selected>Qual é seu principal objetivo?*</option>
+         <option value="Vender mais na minha loja online (E-commerce)">Vender mais na minha loja online (E-commerce)</option>
+<option value="Criar ou melhorar minha página / site para vender mais">Criar ou melhorar minha página / site para vender mais</option>
+<option value="Receber mais Leads e orçamentos no WhatsApp">Receber mais Leads e orçamentos no WhatsApp</option>
+<option value="Lotar minha agenda ou atrair clientes para meu negócio físico">Lotar minha agenda ou atrair clientes para meu negócio físico</option>
+<option value="Melhorar o resultado dos anúncios que eu já faço">Melhorar o resultado dos anúncios que eu já faço</option>
+        </select>
+        <p class="lgpd-note">
+          🔒 Seus dados serão tratados conforme nossa <a href="#privacidade" onclick="openModal('modalPrivacidade'); return false;">Política de Privacidade</a> e a LGPD.
+        </p>
+        <button type="submit" class="btn-white full-btn">Solicitar diagnóstico gratuito →</button>
+        <div id="formFeedback" class="feedback"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Rodapé Completo -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>LagZero Digital © 2026. Todos os direitos reservados.</strong>
+          <div class="footer-tagline">Performance • Estratégia • Crescimento</div>
+        </div>
+
+        <div class="footer-meta">
+          <div class="footer-socials">
+            <!-- Substitua pelos perfis oficiais da LagZero Digital -->
+            <a href="https://instagram.com/lagzerodigital" target="_blank" rel="noopener noreferrer" aria-label="Instagram LagZero Digital">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              Instagram
+            </a>
+            <a href="https://www.facebook.com/Lagzerodigital.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Facebook LagZero Digital">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              Facebook
+            </a>
+            <a href="mailto:contato@lagzerodigital.com.br">contato@lagzerodigital.com.br</a>
+          </div>
+          <div class="footer-links">
+            <span>🔒 Dados protegidos pela LGPD (Lei nº 13.709/2018)</span>
+            <a href="#privacidade" onclick="openModal('modalPrivacidade'); return false;">Política de Privacidade</a>
+            <a href="#termos" onclick="openModal('modalTermos'); return false;">Termos de Uso</a>
+            <a href="https://lagzerodigital.com.br" target="_blank" rel="noopener noreferrer">lagzerodigital.com.br</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        Este site não faz parte do site do Facebook/Meta, Google ou TikTok, nem é endossado por essas empresas de nenhuma forma. Os resultados apresentados nos estudos de caso refletem exemplos de estrutura e operações reais gerenciadas, mas não garantem retorno idêntico, pois o desempenho depende do nicho, oferta, maturidade comercial e investimento de cada negócio. Ao preencher o formulário, você concorda com o tratamento dos seus dados exclusivamente para contato comercial e envio do diagnóstico solicitado, podendo solicitar a exclusão a qualquer momento pelo e-mail <strong>contato@lagzerodigital.com.br</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Política de Privacidade (LGPD) -->
+  <div id="modalPrivacidade" class="legal-modal" onclick="if(event.target === this) closeModal('modalPrivacidade')">
+    <div class="legal-modal-content">
+      <button class="legal-modal-close" onclick="closeModal('modalPrivacidade')" aria-label="Fechar">&times;</button>
+      <h3>Política de Privacidade &amp; LGPD</h3>
+      <p>A <strong>LagZero Digital</strong> respeita a sua privacidade e garante a proteção dos seus dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 - LGPD).</p>
+      <p><strong>1. Coleta e Finalidade:</strong> Coletamos apenas nome completo, e-mail profissional, WhatsApp com DDD, segmento de atuação e objetivo comercial fornecidos voluntariamente no formulário com a finalidade exclusiva de elaborar e apresentar o diagnóstico gratuito solicitado.</p>
+      <p><strong>2. Compartilhamento e Segurança:</strong> Seus dados nunca são vendidos ou repassados a terceiros para fins promocionais. Utilizamos cookies e tags de rastreamento (Meta Pixel, Google Tag Manager e Google Analytics 4) apenas para mensuração de desempenho e otimização de campanhas.</p>
+      <p><strong>3. Seus Direitos (Titular):</strong> Você pode solicitar a confirmação, correção ou exclusão definitiva dos seus dados de nossa base a qualquer momento enviando um e-mail para <strong>contato@lagzerodigital.com.br</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Modal de Termos de Uso -->
+  <div id="modalTermos" class="legal-modal" onclick="if(event.target === this) closeModal('modalTermos')">
+    <div class="legal-modal-content">
+      <button class="legal-modal-close" onclick="closeModal('modalTermos')" aria-label="Fechar">&times;</button>
+      <h3>Termos de Uso</h3>
+      <p>Ao acessar o site oficial da <strong>LagZero Digital</strong> (<strong>lagzerodigital.com.br</strong>), você concorda com os termos e condições abaixo.</p>
+      <p><strong>1. Conteúdo e Propriedade Intelectual:</strong> Todos os textos, layouts, marcas, elementos visuais e materiais publicados neste site pertencem à LagZero Digital e não podem ser reproduzidos sem autorização prévia.</p>
+      <p><strong>2. Solicitação de Diagnóstico:</strong> O preenchimento do formulário de diagnóstico gratuito não estabelece vínculo contratual automático, servindo exclusivamente para análise preliminar e apresentação de proposta comercial.</p>
+      <p><strong>3. Resultados e Responsabilidade:</strong> Campanhas de mídia paga envolvem variáveis de mercado, oferta, atendimento comercial e verba investida. Resultados apresentados têm caráter informativo e não constituem garantia de faturamento futuro.</p>
+      <p><strong>4. Contato:</strong> Em caso de dúvidas sobre estes Termos de Uso, entre em contato pelo e-mail <strong>contato@lagzerodigital.com.br</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Botão Flutuante -->
+  <a href="#contato" class="floating-chat" title="Solicitar diagnóstico gratuito">
+    <span class="online-dot"></span> Atendimento Online • Diagnóstico
+  </a>
+
+  <script>
+    // Funções dos modais legais
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.style.display = 'none';
+    }
+
+    // 1. Duplicar os itens do marquee para loop contínuo
+    const trustLogos = document.querySelector('.trust-logos');
+    if (trustLogos) {
+      trustLogos.innerHTML += trustLogos.innerHTML;
+    }
+
+    // 2. Animação de aparição suave ao fazer scroll (Scroll Reveal)
+    const animatedElements = document.querySelectorAll(
+      '.metric-box, .section-top, .case-card, .why-card, .bento-card, .review-card, .faq-item, .contact-wrapper'
+    );
+    animatedElements.forEach(el => el.classList.add('reveal'));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('active');
+          }, index * 70);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    animatedElements.forEach(el => revealObserver.observe(el));
+
+    // 3. Contadores animados ao entrar em tela
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const counter = entry.target;
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const isDecimal = target % 1 !== 0;
+        let count = 0;
+        const steps = 40;
+        const increment = target / steps;
+
+        const update = () => {
+          count += increment;
+          if (count < target) {
+            counter.innerText = isDecimal ? count.toFixed(1) : Math.ceil(count);
+            requestAnimationFrame(update);
+          } else {
+            counter.innerText = isDecimal ? target.toFixed(1) : target;
+          }
+        };
+
+        update();
+        counterObserver.unobserve(counter);
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // 4. Acordeão de Perguntas Frequentes (FAQ)
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // 5. Envio do formulário para o Google Sheets
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9PZX1WTvU4cf2gF9W0Yg17S0pRuYrYv-z11JSfJMZH3Rzd3zyz5120RPdrbjdxVIkaA/exec';
+    const form = document.getElementById('leadForm');
+    const feedback = document.getElementById('formFeedback');
+
+    if (form && feedback) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const originalText = btn.innerText;
+
+        const payload = {
+          nome: document.getElementById('nome').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          telefone: document.getElementById('telefone').value.trim(),
+          segmento: document.getElementById('segmento').value.trim(),
+          objetivo: document.getElementById('objetivo').value
+        };
+
+        btn.disabled = true;
+        btn.innerText = 'Enviando...';
+        feedback.style.color = '#8e8e98';
+        feedback.innerText = 'Registrando seus dados...';
+
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          feedback.style.color = '#10b981';
+          feedback.innerText = `Recebido, ${payload.nome}! Um estrategista da LagZero Digital entrará em contato em até 4 horas úteis.`;
+          form.reset();
+        } catch (error) {
+          feedback.style.color = '#ef4444';
+          feedback.innerText = 'Erro ao enviar. Por favor, tente novamente.';
+        } finally {
+          btn.disabled = false;
+          btn.innerText = originalText;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
